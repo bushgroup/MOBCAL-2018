@@ -9,7 +9,9 @@ This repository keeps the release exactly as Hugh Kim's group distributed it, fo
 for anyone who needs to reproduce a number that was calculated with it. It is a branch of the
 MOBCAL lineage rather than an ancestor of [bushgroup/MOBCAL](https://github.com/bushgroup/MOBCAL),
 which is where the trajectory method is maintained and developed now and which keeps the 12-6
-Lennard-Jones potential of the 2012 programs. Nothing here is developed further.
+Lennard-Jones potential of the 2012 programs and, since version 2.3.0, also runs the calculations
+of the two programs kept here, as its methods `2018-he` and `2018-n2`. Nothing here is developed
+further.
 
 ### Any research that uses this code should reference [1] for calculations in helium and [2] for calculations in nitrogen.
 
@@ -93,7 +95,10 @@ gfortran -O3 -fno-automatic -std=legacy -o mobcal_N2 mobcal_MMFF_Exp6_nitrogen.f
 ```
 
 Built that way with gfortran 16.2.0 on Windows on 27 October 2026, both programs compiled
-without an edit and without a warning. Neither has been run on an input here.
+without an edit and without a warning. Built the same way and run on 18 December 2026 with the seed
+and the factors of the example below, they gave cross sections of 55.735 Å² in helium and 117.14 Å²
+in nitrogen for choline
+([`choline_2018.mfj`](https://github.com/bushgroup/MOBCAL/blob/v2.3.0/tests/data/ion/choline_2018.mfj)).
 
 Each program takes five arguments: the input file, the output file, the random number seed, and
 two factors that scale the pair distance r\* and the well depth ε of every atom, in that order.
